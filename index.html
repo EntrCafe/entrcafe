@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>entr café | Tostamos lo que tomamos - Café de Especialidad Colombia</title>
+  <meta name="description" content="Barra de filtrados y tostaduría en verde de café de especialidad. Microlotes colombianos en bolsas de 250g en grano o molido. Envíos a toda Colombia.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Decorative Side Shapes -->
+  <div class="side-decor left-decor" aria-hidden="true">
+    <svg width="240" height="800" viewBox="0 0 240 800" fill="none">
+      <path d="M-60 100C30 150 80 280 20 400C-40 520 70 650 -20 750" stroke="#8ED980" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+      <circle cx="90" cy="220" r="14" fill="#5E1799" opacity="0.12"/>
+      <circle cx="50" cy="520" r="28" fill="#8ED980" opacity="0.2"/>
+      <path d="M-40 300 C40 330, 40 420, -10 460" stroke="#5E1799" stroke-width="4" stroke-dasharray="6 6" opacity="0.25"/>
+    </svg>
+  </div>
+  <div class="side-decor right-decor" aria-hidden="true">
+    <svg width="240" height="800" viewBox="0 0 240 800" fill="none">
+      <path d="M280 80C190 180 160 300 220 450C280 600 150 700 240 820" stroke="#5E1799" stroke-width="5" stroke-linecap="round" opacity="0.2"/>
+      <circle cx="160" cy="180" r="22" fill="#8ED980" opacity="0.25"/>
+      <circle cx="180" cy="610" r="12" fill="#5E1799" opacity="0.18"/>
+      <path d="M220 380 C150 410, 160 500, 230 540" stroke="#8ED980" stroke-width="4" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span><i class="fa-solid fa-truck-fast"></i> Envíos a toda Colombia | <strong>Tueste fresco semanal</strong> de microlotes</span>
+      <button class="btn-text-white" onclick="openShippingModal()">Ver tarifas por ciudad <i class="fa-solid fa-angle-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header" id="header">
+    <div class="container navbar">
+      <!-- Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon-wrap">
+          <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#8ED980"/>
+            <path d="M34 72V30H47.5C57 30 63.5 35.5 63.5 45.5V72H53V46C53 39.5 49 37.5 43.5 37.5H44.5L34 72Z" fill="#5E1799"/>
+            <path d="M34 72L58 38" stroke="#5E1799" stroke-width="5.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">entr <span class="brand-accent">café</span></span>
+          <span class="brand-tagline">barra &amp; tostaduría</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#tienda" class="nav-link active"><i class="fa-solid fa-bag-shopping"></i> Bolsas 250g</a>
+        <a href="#rueda-sabores" class="nav-link"><i class="fa-solid fa-compass"></i> Rueda de Sabores</a>
+        <a href="#suscripcion" class="nav-link"><i class="fa-solid fa-rotate-right"></i> Suscripción</a>
+        <a href="#barra" class="nav-link"><i class="fa-solid fa-mug-hot"></i> Nuestra Barra</a>
+        <a href="#envios" class="nav-link" onclick="openShippingModal()"><i class="fa-solid fa-location-dot"></i> Envíos</a>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="icon-btn" title="Síguenos en Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <button class="cart-btn" id="cartToggleBtn" onclick="toggleCartDrawer()">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="cart-label">Carrito</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="dot"></span> Bar de filtrados &amp; Tostaduría en Verde
+          </div>
+          <h1 class="hero-title">
+            Tostamos lo que <span class="highlight-purple">tomamos.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Microlotes de café de especialidad seleccionados directamente de fincas en el Huila, Nariño, Quindío y Cauca. Fresco, limpio y tostado semanalmente en bolsas de 250g.
+          </p>
+          
+          <div class="hero-cta-group">
+            <a href="#tienda" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-store"></i> Comprar Café (250g)
+            </a>
+            <a href="#rueda-sabores" class="btn btn-outline btn-lg">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Descubrir mi Perfil
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Colombia de Origen</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">87.5+</span>
+              <span class="stat-label">Puntos SCA</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">250g</span>
+              <span class="stat-label">Tueste Fresco Bajo Pedido</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <!-- Simulated Bag Card 1 -->
+            <div class="hero-bag-card card-featured">
+              <div class="bag-badge">Microlote Semanal</div>
+              <div class="bag-image-holder">
+                <div class="coffee-bag-mockup">
+                  <div class="bag-seal"></div>
+                  <div class="bag-label-inner">
+                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
+                      <circle cx="50" cy="50" r="48" fill="#8ED980"/>
+                      <path d="M34 72V30H47.5C57 30 63.5 35.5 63.5 45.5V72H53V46C53 39.5 49 37.5 43.5 37.5H44.5L34 72Z" fill="#5E1799"/>
+                    </svg>
+                    <span class="bag-label-title">Pink Bourbon</span>
+                    <span class="bag-label-sub">Pitalito, Huila • 1,850 msnm</span>
+                    <div class="bag-label-notes">
+                      <span>Maracuyá</span> • <span>Jazmín</span> • <span>Miel</span>
+                    </div>
+                    <span class="bag-weight">Cont. Neto 250g</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bag-info-footer">
+                <div>
+                  <span class="price-tag">$38.000 <small>COP</small></span>
+                  <span class="grind-pill"><i class="fa-solid fa-seedling"></i> Grano / Molido</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="quickAdd('huila-pink-bourbon')">
+                  <i class="fa-solid fa-plus"></i> Pedir
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Badge Card -->
+            <div class="floating-card floating-card-1">
+              <i class="fa-solid fa-award icon-gold"></i>
+              <div>
+                <strong>Proceso Honey</strong>
+                <p>Acidez jugosa &amp; dulzor alto</p>
+              </div>
+            </div>
+
+            <div class="floating-card floating-card-2">
+              <i class="fa-solid fa-fire-burner icon-purple"></i>
+              <div>
+                <strong>Tueste en Verde</strong>
+                <p>Tostado hace 3 días</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TIENDA ONLINE (BOLSAS DE 250G) -->
+    <section class="section tienda-section" id="tienda">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-bag-shopping"></i> Tienda de Especialidad</span>
+          <h2 class="section-title">Bolsas de 250g Disponibles</h2>
+          <p class="section-desc">
+            Cada lote es tostado en pequeñas tandas. Selecciona tu presentación en grano entero o el tipo de molienda perfecto para tu método de preparación favorito.
+          </p>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs" id="coffeeFilters">
+            <button class="filter-btn active" data-filter="all">Todos los Cafés</button>
+            <button class="filter-btn" data-filter="frutal">Frutales &amp; Exóticos</button>
+            <button class="filter-btn" data-filter="floral">Florales &amp; Delicados</button>
+            <button class="filter-btn" data-filter="dulce">Dulces &amp; Achocolatados</button>
+          </div>
+        </div>
+
+        <!-- Coffee Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- JS will populate coffee cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: RUEDA DE SABORES -->
+    <section class="section flavor-wheel-section" id="rueda-sabores" style="background-color: var(--surface-light); padding: 80px 0;">
+      <div class="container text-center">
+        <div class="flavor-wheel-banner" style="background: var(--bg-main); border-radius: 24px; padding: 50px; text-align: center; border: 1px solid var(--border-color); margin-top: 20px;">
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; margin-bottom: 20px; color: var(--text-dark);">Descubre la Rueda de Sabores SCAA</h3>
+          <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 35px; max-width: 650px; margin-inline: auto;">Explora nuestra rueda interactiva en pantalla completa. Aprende a identificar las familias aromáticas, desde notas enzimáticas florales hasta la caramelización.</p>
+          <a href="rueda.html" target="_blank" class="btn btn-primary btn-lg" style="display: inline-block; text-decoration: none; border-radius: 50px; font-size: 1.1rem; padding: 16px 32px;">
+            Abrir Rueda Interactiva SCAA <i class="fa-solid fa-arrow-up-right-from-square" style="margin-left: 8px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SUSCRIPCIÓN PERIÓDICA -->
+    <section class="section subscription-section" id="suscripcion">
+      <div class="container">
+        <div class="subscription-card">
+          <div class="sub-grid">
+            <div class="sub-content">
+              <span class="badge-pill-mint"><i class="fa-solid fa-rotate"></i> Suscripción entr café</span>
+              <h2>Nunca te quedes sin café recién tostado.</h2>
+              <p>
+                Recibe bolsas de 250g directamente en tu casa con la frecuencia que elijas. Cambia de microlote en cada entrega, cancela o pausa cuando quieras.
+              </p>
+
+              <ul class="sub-benefits">
+                <li><i class="fa-solid fa-check-circle"></i> <strong>15% de Descuento permanente</strong> en cada bolsa.</li>
+                <li><i class="fa-solid fa-check-circle"></i> Acceso prioritario a microlotes de edición limitada.</li>
+                <li><i class="fa-solid fa-check-circle"></i> Envío preferencial a cualquier ciudad de Colombia.</li>
+                <li><i class="fa-solid fa-check-circle"></i> Elige tu molienda o grano entero.</li>
+              </ul>
+            </div>
+
+            <div class="sub-interactive-box">
+              <h3>Configura tu Plan</h3>
+              
+              <div class="form-group">
+                <label class="form-label">1. ¿Cuántas bolsas de 250g necesitas?</label>
+                <div class="sub-options-grid" id="bagsQtyOptions">
+                  <button class="sub-opt-btn active" data-bags="1">1 Bolsa (250g)</button>
+                  <button class="sub-opt-btn" data-bags="2">2 Bolsas (500g)</button>
+                  <button class="sub-opt-btn" data-bags="3">3 Bolsas (750g)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">2. Frecuencia de entrega:</label>
+                <div class="sub-options-grid" id="freqOptions">
+                  <button class="sub-opt-btn active" data-freq="quincenal">Cada 15 Días</button>
+                  <button class="sub-opt-btn" data-freq="mensual">Cada Mes</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">3. Presentación:</label>
+                <select class="form-select" id="subGrindSelect">
+                  <option value="grano">Grano Entero (Tueste fresco)</option>
+                  <option value="v60">Molido para V60 / Filtrados</option>
+                  <option value="espresso">Molido para Espresso / Moka</option>
+                  <option value="prensa">Molido para Prensa Francesa</option>
+                </select>
+              </div>
+
+              <div class="sub-summary-box">
+                <div class="sub-price-row">
+                  <span>Total estimado por entrega:</span>
+                  <strong class="sub-final-price" id="subPriceDisplay">$32.300 COP <small class="old-price">$38.000</small></strong>
+                </div>
+                <button class="btn btn-purple btn-block" onclick="startSubscription()">
+                  <i class="fa-solid fa-calendar-check"></i> Iniciar mi Suscripción
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: NUESTRA BARRA & TRAZABILIDAD -->
+    <section class="section barra-section" id="barra">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-mug-hot"></i> Barra de Filtrados &amp; Tostaduría</span>
+          <h2 class="section-title">El Arte de Tostar lo que Tomamos</h2>
+          <p class="section-desc">
+            No somos intermediarios. Seleccionamos el café verde en finca, ajustamos la curva de tueste para resaltar la acidez natural y servimos en nuestra barra de filtrados.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-leaf"></i></div>
+            <span class="step-num">01</span>
+            <h3>Café Verde de Finca</h3>
+            <p>Trabajamos directamente con caficultores de pequeñas fincas en Huila, Nariño, Quindío y Cauca.</p>
+          </div>
+
+          <div class="step-card highlight-step">
+            <div class="step-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+            <span class="step-num">02</span>
+            <h3>Tueste de Especialidad</h3>
+            <p>Tostamos en pequeñas tandas semanalmente para garantizar frescura absoluta en cada bolsa de 250g.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-filter"></i></div>
+            <span class="step-num">03</span>
+            <h3>Barra &amp; Extracción</h3>
+            <p>V60, Kalita, Aeropress y Chemex. Calibramos cada origen para extraer la taza limpia y transparente perfecta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM FEED SECTION -->
+    <section class="section instagram-section">
+      <div class="container">
+        <div class="ig-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-brands fa-instagram"></i> Comunidad en Instagram</span>
+            <h2>@entr.cafe en acción</h2>
+          </div>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Ver Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="ig-grid">
+          <div class="ig-card">
+            <div class="ig-img-placeholder ig-bg-1">
+              <div class="ig-overlay">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Tostando Pink Bourbon de Pitalito 🌿</span>
+              </div>
+            </div>
+          </div>
+          <div class="ig-card">
+            <div class="ig-img-placeholder ig-bg-2">
+              <div class="ig-overlay">
+                <i class="fa-brands fa-instagram"></i>
+                <span>V60 matutino en nuestra barra ☕</span>
+              </div>
+            </div>
+          </div>
+          <div class="ig-card">
+            <div class="ig-img-placeholder ig-bg-3">
+              <div class="ig-overlay">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Bolsas de 250g recién selladas 📦</span>
+              </div>
+            </div>
+          </div>
+          <div class="ig-card">
+            <div class="ig-img-placeholder ig-bg-4">
+              <div class="ig-overlay">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Microlote Geisha de Nariño 🌸</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">
+          <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#8ED980"/>
+            <path d="M34 72V30H47.5C57 30 63.5 35.5 63.5 45.5V72H53V46C53 39.5 49 37.5 43.5 37.5H44.5L34 72Z" fill="#5E1799"/>
+          </svg>
+          <span class="brand-name">entr <span class="brand-accent">café</span></span>
+        </div>
+        <p class="footer-desc">Tostamos lo que tomamos. Barra de filtrados y tostaduría en verde de café de especialidad colombiano.</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#tienda">Bolsas 250g</a></li>
+          <li><a href="#rueda-sabores">Rueda de Sabores</a></li>
+          <li><a href="#suscripcion">Suscripción Periódica</a></li>
+          <li><a href="#barra">Nuestra Barra</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Envíos &amp; Ayuda</h4>
+        <ul>
+          <li><a href="#" onclick="openShippingModal()">Calculadora de Envíos</a></li>
+          <li><a href="#">Guía de Moliendas</a></li>
+          <li><a href="#">Preguntas Frecuentes</a></li>
+          <li><a href="#">Términos &amp; Condiciones</a></li>
+          <li><a href="#" onclick="document.getElementById('adminModalOverlay').classList.add('active'); return false;"><i class="fa-solid fa-lock"></i> Acceso Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact-col">
+        <h4>Ubicación &amp; Contacto</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Barra entr café, Colombia</p>
+        <p><i class="fa-solid fa-clock"></i> Mar - Dom: 8:00 AM - 7:00 PM</p>
+        <p><i class="fa-solid fa-phone"></i> +57 300 123 4567</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 <strong>entr café</strong>. Todos los derechos reservados. Café de Especialidad 100% Colombiano.</p>
+        <p class="credit-text">Hecho con <i class="fa-solid fa-heart icon-purple"></i> y pasión por el café</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-basket-shopping"></i> Tu Carrito (<span id="drawerCartCount">0</span>)</h3>
+      <button class="close-btn" onclick="toggleCartDrawer()">&times;</button>
+    </div>
+
+    <div class="free-shipping-bar">
+      <div class="shipping-progress-text" id="shippingProgressText">
+        Agrega $120.000 para <strong>Envío GRATIS</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="cart-items-body" id="cartItemsContainer">
+      <!-- Empty Cart View -->
+      <div class="empty-cart-state" id="emptyCartState">
+        <i class="fa-solid fa-mug-saucer"></i>
+        <p>Tu carrito está vacío</p>
+        <small>Descubre nuestros microlotes tostados de 250g</small>
+        <a href="#tienda" class="btn btn-outline btn-sm" onclick="toggleCartDrawer()">Ir a la Tienda</a>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-summary-line">
+        <span>Subtotal:</span>
+        <strong id="cartSubtotal">$0 COP</strong>
+      </div>
+      
+      <div class="shipping-estimator-row">
+        <span>Envío estimado:</span>
+        <select id="cartShippingSelect" class="form-select-sm" onchange="updateCartTotal()">
+          <option value="8000">Bogotá D.C. ($8.000)</option>
+          <option value="9000">Medellín / Cali ($9.000)</option>
+          <option value="8500">Eje Cafetero ($8.500)</option>
+          <option value="12000">Costa Caribe ($12.000)</option>
+          <option value="14000">Resto de Colombia ($14.000)</option>
+        </select>
+      </div>
+
+      <div class="cart-summary-line total-line">
+        <span>Total final:</span>
+        <strong id="cartFinalTotal">$0 COP</strong>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg" onclick="checkoutOrder()">
+        <i class="fa-solid fa-lock"></i> Procesar Compra Segura
+      </button>
+    </div>
+  </aside>
+
+  <!-- SHIPPING CALCULATOR MODAL -->
+  <dialog class="modal-dialog" id="shippingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-truck-fast"></i> Calculadora de Envíos en Colombia</h3>
+        <button class="close-btn" onclick="closeShippingModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Selecciona tu ciudad o región para conocer el tiempo y valor de entrega de tus bolsas de 250g:</p>
+        
+        <div class="form-group">
+          <label class="form-label">Ciudad / Departamento:</label>
+          <select class="form-select" id="modalRegionSelect" onchange="calculateModalShipping()">
+            <option value="bogota">Bogotá D.C.</option>
+            <option value="medellin">Medellín y Área Metropolitana</option>
+            <option value="cali">Cali y Valle del Cauca</option>
+            <option value="eje">Eje Cafetero (Pereira, Armenia, Manizales)</option>
+            <option value="caribe">Costa Caribe (Barranquilla, Cartagena, Sta Marta)</option>
+            <option value="santander">Santanderes (Bucaramanga, Cúcuta)</option>
+            <option value="resto">Resto de Colombia</option>
+          </select>
+        </div>
+
+        <div class="shipping-result-card" id="shippingResultCard">
+          <div class="result-row">
+            <span>Costo de envío:</span>
+            <strong id="modalRateDisplay">$8.000 COP</strong>
+          </div>
+          <div class="result-row">
+            <span>Tiempo estimado de entrega:</span>
+            <strong id="modalTimeDisplay">24 Horas hábiles</strong>
+          </div>
+          <div class="free-banner">
+            <i class="fa-solid fa-gift"></i> ¡Envío GRATIS en compras mayores a $120.000 COP!
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeShippingModal()">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

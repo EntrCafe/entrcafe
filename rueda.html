@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rueda SCAA | entr café</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-cream: #FAFBF8;
+      --text-dark: #1e293b;
+      --text-light: #64748B;
+      --border-dark: #111827;
+      --mint: #8ED980;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.8rem;
+      margin: 0 0 10px 0;
+      color: var(--text-dark);
+    }
+    h1 span {
+      color: var(--mint);
+    }
+    p.desc {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .wheel-container {
+      width: 100%;
+      max-width: 1000px;
+      height: 800px;
+      margin: 40px auto;
+    }
+    .btn-back {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: 0.2s;
+    }
+    .btn-back:hover {
+      background: rgba(0,0,0,0.1);
+    }
+    
+    @media (max-width: 768px) {
+      .wheel-container { height: 500px; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Volver a la Tienda</a>
+  <header>
+    <h1>Rueda de Sabores <span>SCAA</span></h1>
+    <p class="desc">
+      Basada en la guía oficial de la Specialty Coffee Association. Haz clic en las áreas de la rueda para hacer un <strong>Zoom interactivo</strong> y descubrir los sub-sabores aromáticos de especialidad.
+    </p>
+  </header>
+
+  <div id="chart-container" class="wheel-container"></div>
+
+  <script>
+    const chartDom = document.getElementById('chart-container');
+    const myChart = echarts.init(chartDom);
+
+    const data = [{
+      name: 'Aromas y\nSabores',
+      itemStyle: { color: '#8ED980' },
+      children: [
+        {
+          name: 'Enzimático',
+          itemStyle: { color: '#FDE047' }, // Amarillo
+          children: [
+            {
+              name: 'Floral',
+              itemStyle: { color: '#FBCFE8' }, // Rosado claro
+              children: [
+                { name: 'Flor de Café', value: 1 },
+                { name: 'Té de Rosa', value: 1 },
+                { name: 'Manzanilla', value: 1 },
+                { name: 'Alcachofa', value: 1 },
+                { name: 'Semilla de Cilantro', value: 1 }
+              ]
+            },
+            {
+              name: 'Frutal',
+              itemStyle: { color: '#FCD34D' },
+              children: [
+                {
+                  name: 'Cítrico',
+                  itemStyle: { color: '#F59E0B' },
+                  children: [
+                    { name: 'Limón', value: 1 },
+                    { name: 'Manzana', value: 1 },
+                    { name: 'Albaricoque', value: 1 }
+                  ]
+                },
+                {
+                  name: 'Baya',
+                  itemStyle: { color: '#EF4444' }, // Rojo
+                  children: [
+                    { name: 'Mora', value: 1 }
+                  ]
+                }
+              ]
+            },
+            {
+              name: 'Herbáceo',
+              itemStyle: { color: '#86EFAC' }, // Verde claro
+              children: [
+                {
+                  name: 'Leguminoso',
+                  itemStyle: { color: '#A3E635' },
+                  children: [
+                    { name: 'Cebolla', value: 1 },
+                    { name: 'Ajo', value: 1 },
+                    { name: 'Pepino', value: 1 },
+                    { name: 'Arveja', value: 1 }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: 'Caramelización',
+          itemStyle: { color: '#D97706' }, // Naranja
+          children: [
+            {
+              name: 'Nuez',
+              itemStyle: { color: '#B45309' }, // Cafe claro
+              children: [
+                { name: 'Nuez', value: 1 },
+                { name: 'Maní Tostado', value: 1 },
+                { name: 'Nueces', value: 1 },
+                { name: 'Arroz Basmati', value: 1 }
+              ]
+            },
+            {
+              name: 'Dulce',
+              itemStyle: { color: '#F59E0B' }, // Amarillo tostado
+              children: [
+                { name: 'Dulce', value: 1 },
+                { name: 'Jarabe', value: 1 },
+                { name: 'Miel', value: 1 },
+                { name: 'Jarabe de Maple', value: 1 }
+              ]
+            },
+            {
+              name: 'Acololatado',
+              itemStyle: { color: '#451A03' }, // Cafe oscuro
+              children: [
+                { name: 'Chocolate Amargo', value: 1 },
+                { name: 'Chocolate Negro', value: 1 },
+                { name: 'Chocolate Suizo', value: 1 },
+                { name: 'Mantequilla', value: 1 }
+              ]
+            }
+          ]
+        },
+        {
+          name: 'Destilación Seca',
+          itemStyle: { color: '#7E22CE' }, // Morado
+          children: [
+            {
+              name: 'Resinoso',
+              itemStyle: { color: '#9333EA' },
+              children: [
+                { name: 'Trementina', value: 1 },
+                { name: 'Pino', value: 1 },
+                { name: 'Agraz', value: 1 },
+                { name: 'Alcanfor', value: 1 }
+              ]
+            },
+            {
+              name: 'Especiado',
+              itemStyle: { color: '#BE185D' }, // Magenta
+              children: [
+                { name: 'Clavo', value: 1 },
+                { name: 'Pimienta', value: 1 },
+                { name: 'Cedro', value: 1 }
+              ]
+            },
+            {
+              name: 'Carbonizado',
+              itemStyle: { color: '#1E293B' }, // Gris Oscuro
+              children: [
+                { name: 'Ahumado', value: 1 },
+                { name: 'Ceniza', value: 1 },
+                { name: 'Carbonizado', value: 1 },
+                { name: 'Quemado', value: 1 },
+                { name: 'Tabaco', value: 1 },
+                { name: 'Alquitrán', value: 1 }
+              ]
+            }
+          ]
+        }
+      ]
+    }];
+
+    const option = {
+      series: {
+        type: 'sunburst',
+        data: data,
+        radius: [0, '95%'],
+        nodeClick: 'rootToNode',
+        sort: null,
+        emphasis: {
+          focus: 'descendant'
+        },
+        label: {
+          rotate: 'tangential',
+          color: '#000000',
+          fontWeight: 800,
+          fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+          fontSize: 12,
+          textBorderColor: '#ffffff',
+          textBorderWidth: 4,
+          minAngle: 5
+        },
+        itemStyle: {
+          borderColor: '#111827', // Thick dark border matching user request
+          borderWidth: 2
+        }
+      },
+      tooltip: {
+        trigger: 'item',
+        formatter: '{b}'
+      }
+    };
+
+    myChart.setOption(option);
+    window.addEventListener('resize', () => myChart.resize());
+  </script>
+</body>
+</html>

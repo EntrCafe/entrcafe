@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>entr café - Admin Dashboard 2.0</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Admin CSS -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="./logo.jpg" alt="Logo" class="sidebar-logo">
+      <div class="brand">
+        <h2>entr café</h2>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li class="active" id="navDashboard"><a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+      <li id="navInventory"><a href="#"><i class="fa-solid fa-boxes-stacked"></i> Cafés e Inventario</a></li>
+      <li id="navSensory"><a href="#"><i class="fa-solid fa-seedling"></i> Guía Sensorial</a></li>
+      <li style="margin-top: 30px;"><a href="#" id="btnResetHistory" style="color: var(--red-primary);"><i class="fa-solid fa-trash-can"></i> Reiniciar Historial</a></li>
+      <li><a href="index.html" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Volver a Tienda</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1 id="topbarTitle">Resumen Financiero</h1>
+      <div class="user-info">
+        <span>Hola, Admin</span>
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <div id="viewDashboard" class="view-section active">
+      <!-- Metrics Cards -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon mint-bg"><i class="fa-solid fa-sack-dollar"></i></div>
+          <div class="metric-data">
+            <h3>Balance General (Ganancia Neta)</h3>
+            <p id="netProfit">$0 COP</p>
+            <span class="trend up" id="netProfitTrend"><i class="fa-solid fa-arrow-trend-up"></i> Calculando...</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon purple-bg"><i class="fa-solid fa-money-bill-transfer"></i></div>
+          <div class="metric-data">
+            <h3>Ingresos Brutos</h3>
+            <p id="totalRevenue">$0 COP</p>
+            <span class="trend neutral">Ventas totales</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon gold-bg"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div class="metric-data">
+            <h3>Valor Inventario (Costos)</h3>
+            <p id="totalInventoryCost">$0 COP</p>
+            <span class="trend info">Capital inmovilizado</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon red-bg"><i class="fa-solid fa-fire"></i></div>
+          <div class="metric-data">
+            <h3>Top Ventas</h3>
+            <p id="topSellingCoffee">-</p>
+            <span class="trend info">Estrella actual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projections & Charts Grid -->
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-header">
+            <h2>Ingresos Mensuales</h2>
+          </div>
+          <canvas id="revenueChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+          <div class="chart-header">
+            <h2>Proyecciones de Crecimiento</h2>
+          </div>
+          <div class="projections-module">
+            <div class="proj-card">
+              <i class="fa-regular fa-calendar-days"></i>
+              <div>
+                <h4>Proyección Mensual</h4>
+                <p id="projMonthly">$0 COP</p>
+              </div>
+            </div>
+            <div class="proj-card">
+              <i class="fa-solid fa-calendar-check"></i>
+              <div>
+                <h4>Proyección Anual</h4>
+                <p id="projYearly">$0 COP</p>
+              </div>
+            </div>
+            <p class="desc-text" style="font-size:0.75rem; margin-top:15px;">* Estimaciones basadas en el promedio de ingresos por pedido actual extrapolado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Management Sections (Weekly Microlote & Sim Sale) -->
+      <div class="management-grid">
+        <div class="management-card">
+          <div class="chart-header">
+            <h2>Microlote Semanal (-10%)</h2>
+          </div>
+          <p class="desc-text">Selecciona el café que se mostrará en grande en el inicio de la tienda.</p>
+          <select id="adminWeeklySelect" class="styled-select"></select>
+        </div>
+
+        <div class="management-card">
+          <div class="chart-header">
+            <h2>Registrar Venta (Ingreso Directo)</h2>
+          </div>
+          <p class="desc-text">Selecciona el café vendido para descontarlo del inventario y sumar la venta al balance.</p>
+          <div style="display:flex; gap:10px;">
+            <select id="saleSelect" class="styled-select" style="flex:1;"></select>
+            <input type="number" id="saleQty" class="price-input" value="1" min="1" style="width:70px;">
+            <button class="btn-save" id="addSimulatedSaleBtn"><i class="fa-solid fa-plus"></i> Añadir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <div class="table-container">
+        <div class="chart-header">
+          <h2>Últimas Ventas Registradas</h2>
+        </div>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>ID Venta</th>
+              <th>Fecha</th>
+              <th>Café</th>
+              <th>Cantidad</th>
+              <th>Ingreso</th>
+              <th>Ganancia Neta</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 2: INVENTORY & PRICES -->
+    <div id="viewInventory" class="view-section" style="display: none;">
+      <div class="management-card" style="width: 100%;">
+        <div class="chart-header">
+          <h2>Gestor Maestro de Inventario y Precios</h2>
+          <div>
+            <button class="btn-save" id="deleteSelectedBtn" style="background-color: var(--red-primary); color: #FFF; margin-right: 10px;"><i class="fa-solid fa-trash-can"></i> Eliminar Seleccionados</button>
+            <button class="btn-save" id="addCoffeeBtn" style="background-color: var(--mint-primary); color: #000; margin-right: 10px;"><i class="fa-solid fa-plus"></i> Añadir Nuevo Café</button>
+            <button class="btn-save" id="saveInventoryBtn"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+          </div>
+        </div>
+        <p class="desc-text">Administra tus existencias y el desglose de costos. Usa las casillas para seleccionar varios.</p>
+        
+        <div class="inventory-table-wrap" style="overflow-x: auto;">
+          <table class="orders-table inventory-table" style="min-width: 1250px;">
+            <thead>
+              <tr>
+                <th width="3%"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th width="12%">Café (Nombre)</th>
+                <th width="10%">URL Imagen</th>
+                <th width="9%">Verde (Costo)</th>
+                <th width="9%">Tostión (Costo)</th>
+                <th width="9%">Bolsa (Costo)</th>
+                <th width="9%">Costo Total</th>
+                <th width="9%">Precio Venta</th>
+                <th width="7%">Stock</th>
+                <th width="10%">Utilidad Bruta</th>
+                <th width="13%">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminInventoryList">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: SENSORY GUIDE -->
+    <div id="viewSensory" class="view-section" style="display: none;">
+      <div class="management-card" style="width: 100%;">
+        <div class="chart-header">
+          <h2>Editor de Guía Sensorial</h2>
+          <button class="btn-save" id="saveSensoryBtn"><i class="fa-solid fa-floppy-disk"></i> Guardar Guía Sensorial</button>
+        </div>
+        <p class="desc-text">Ajusta las notas de cata y las barras de intensidad (Acidez, Dulzor, Cuerpo) que ven los clientes en la tienda.</p>
+        
+        <div class="inventory-table-wrap" style="overflow-x: auto;">
+          <table class="orders-table inventory-table" style="min-width: 1100px;">
+            <thead>
+              <tr>
+                <th width="15%">Café</th>
+                <th width="30%">Notas de Cata (Separadas por comas)</th>
+                <th width="15%">Acidez (0-100)</th>
+                <th width="15%">Dulzor (0-100)</th>
+                <th width="15%">Cuerpo (0-100)</th>
+              </tr>
+            </thead>
+            <tbody id="adminSensoryList">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
